@@ -1,0 +1,66 @@
+/**app.wxss**/
+/* 全局样式 - 微信小程序wxss不支持全局通配符选择器 */
+
+/* 全局字体设置 */
+page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #333;
+  background-color: #f8f8f8;
+}
+
+/* 全局容器样式 */
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}
+
+/* 全局按钮样式 */
+button {
+  font-size: 30rpx;
+  border-radius: 10rpx;
+  background-color: #ff6b81;
+  color: #fff;
+  border: none;
+}
+
+button:active {
+  opacity: 0.8;
+}
+
+/* 全局输入框样式 */
+input, textarea {
+  font-size: 28rpx;
+  color: #333;
+}
+
+input::placeholder, textarea::placeholder {
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 适配不同设备的安全区域 */
+.safe-area {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 加载动画样式 */
+.loading-spinner {
+  width: 60rpx;
+  height: 60rpx;
+  border: 6rpx solid rgba(255, 107, 129, 0.2);
+  border-top-color: #ff6b81;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

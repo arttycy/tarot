@@ -1,0 +1,36 @@
+<!--index.wxml-->
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="container">
+    <!-- 塔罗主题背景 -->
+    <view class="tarot-bg">
+      <image class="tarot-icon" src="https://picsum.photos/id/1/200/200"></image>
+    </view>
+    
+    <view class="userinfo">
+      <block wx:if="{{canIUseNicknameComp && !hasUserInfo}}">
+        <view class="welcome-text">欢迎来到塔罗占卜</view>
+        <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+          <image class="avatar" src="{{userInfo.avatarUrl}}"></image>
+        </button>
+        <view class="nickname-wrapper">
+          <text class="nickname-label">请输入您的昵称</text>
+          <input type="nickname" class="nickname-input" placeholder="请输入昵称" placeholder-class="placeholder" bind:change="onInputChange" />
+        </view>
+        <text class="tip-text">完成登录后即可开始您的塔罗占卜之旅</text>
+      </block>
+      <block wx:elif="{{!hasUserInfo}}">
+        <view class="welcome-text">欢迎来到塔罗占卜</view>
+        <button wx:if="{{canIUseGetUserProfile}}" bindtap="getUserProfile" class="login-btn"> 登录开始占卜 </button>
+        <view wx:else> 请使用2.10.4及以上版本基础库 </view>
+      </block>
+      <block wx:else>
+        <image bindtap="bindViewTap" class="userinfo-avatar" src="{{userInfo.avatarUrl}}" mode="cover"></image>
+        <text class="userinfo-nickname">{{userInfo.nickName}}</text>
+        <text class="welcome-back">欢迎回来，正在进入占卜页面...</text>
+      </block>
+    </view>
+    <view class="usermotto">
+      <text class="user-motto">{{motto}}</text>
+    </view>
+  </view>
+</scroll-view>

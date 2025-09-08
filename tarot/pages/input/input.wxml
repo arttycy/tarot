@@ -1,0 +1,49 @@
+<!-- input.wxml -->
+<view class="container">
+  <view class="header">
+    <text class="title">塔罗占卜信息输入</text>
+    <text class="subtitle">请填写以下信息，以便进行准确的占卜</text>
+  </view>
+  
+  <view class="form">
+    <!-- 生日选择 -->
+    <view class="form-item">
+      <text class="form-label">生日</text>
+      <picker mode="date" value="{{birthday}}" start="1900-01-01" end="{{currentDate}}" bindchange="onBirthdayChange">
+        <view class="form-input {{birthday ? '' : 'placeholder'}}">
+          {{birthday || '请选择出生日期'}}
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 性别选择 -->
+    <view class="form-item">
+      <text class="form-label">性别</text>
+      <picker mode="selector" range="{{['男', '女']}}" value="{{genderIndex}}" bindchange="onGenderChange">
+        <view class="form-input {{gender ? '' : 'placeholder'}}">
+          {{gender || '请选择性别'}}
+        </view>
+      </picker>
+    </view>
+    
+    <!-- 出生城市 -->
+    <view class="form-item">
+      <text class="form-label">出生城市</text>
+      <input type="text" class="form-input" placeholder="请输入您的出生城市" placeholder-class="form-placeholder" value="{{city}}" bindinput="onCityInput" />
+    </view>
+    
+    <!-- 占卜问题 -->
+    <view class="form-item">
+      <text class="form-label">占卜问题</text>
+      <textarea class="form-textarea" placeholder="请详细描述您想要占卜的问题" placeholder-class="form-placeholder" value="{{question}}" bindinput="onQuestionInput" auto-height />
+      <text class="form-tip">问题越具体，占卜结果越准确</text>
+    </view>
+  </view>
+  
+  <!-- 提交按钮 -->
+  <view class="submit-area">
+    <button class="submit-btn" type="primary" bindtap="submitInfo">
+      提交信息开始占卜
+    </button>
+  </view>
+</view>
